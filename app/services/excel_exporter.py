@@ -1,4 +1,4 @@
-from openpyxl import Workbook
+from openpyxl import Workbook, load_workbook
 import os
 import datetime
 
@@ -9,25 +9,32 @@ EXCEL_FILE = "candidates.xlsx"
 def export_to_excel(data: dict):
 
     os.makedirs(EXCEL_DIR, exist_ok=True)
-
     file_path = os.path.join(EXCEL_DIR, EXCEL_FILE)
 
-    wb = Workbook()
-    ws = wb.active
+    # SI FICHIER EXISTE ON OUVRE
+    if os.path.exists(file_path):
+        wb = load_workbook(file_path)
+        ws = wb.active
+    else:
+        wb = Workbook()
+        ws = wb.active
 
-    ws.append([
-        "Nom",
-        "Prenom",
-        "Email",
-        "Telephone",
-        "Pays",
-        "Skills",
-        "Resume",
-        "Seniority",
-        "Domain",
-        "Score",
-        "Created_At"
-    ])
+        # header seulement 1 fois
+        ws.append([
+            "Nom",
+            "Prenom",
+            "Email",
+            "Telephone",
+            "Pays",
+            "Skills",
+            "Resume",
+            "Seniority",
+            "Domain",
+            "Score",
+            "Created_At"
+        ])
+
+    # append data
     ws.append([
         data.get("nom"),
         data.get("prenom"),
